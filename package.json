@@ -1,0 +1,170 @@
+{
+  "name": "openfcad-electrical",
+  "version": "2026.1.0",
+  "description": "OpenFCAD Electrical — Stazione CAD Elettrotecnica 2D/3D IEC 60617 & NFPA con Gestione Progetto multifoglio, Menu Icone, Fili Intelligenti, PLC Parametrici, Layout Quadro, Rapporti BOM/CSV e Controllo Elettrico",
+  "author": "OpenFCAD Contributors",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 5174",
+    "desktop": "concurrently -k \"vite --port 5174\" \"wait-on http://localhost:5174 && electron . --dev\"",
+    "desktop:prod": "npm run build && electron .",
+    "assets:installer": "node scripts/generate-installer-assets.mjs",
+    "dist": "npm run assets:installer && npm run build && electron-builder --win --x64 --publish never",
+    "dist:win": "npm run assets:installer && npm run build && electron-builder --win --x64 --publish never",
+    "dist:mac": "npm run assets:installer && npm run build && electron-builder --mac --arm64 --x64 --publish never",
+    "dist:linux": "npm run assets:installer && npm run build && electron-builder --linux --x64 --publish never",
+    "dist:dir": "npm run assets:installer && npm run build && electron-builder --win --dir --publish never"
+  },
+  "build": {
+    "appId": "org.openfcad.electrical.desktop",
+    "productName": "OpenFCAD Electrical",
+    "copyright": "Copyright © 2026 OpenFCAD Contributors",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "build/icon.icns",
+      "build/icon.png",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.icns",
+      "darkModeSupport": true,
+      "artifactName": "OpenFCAD-Electrical-${version}-mac-${arch}.${ext}",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "OpenFCAD Electrical ${version}",
+      "icon": "build/icon.icns",
+      "background": "build/dmgBackground.png",
+      "iconSize": 80,
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 145,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 395,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Graphics",
+      "artifactName": "OpenFCAD-Electrical-${version}-linux-${arch}.${ext}",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "OpenFCAD-Electrical-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "warningsAsErrors": false,
+      "unicode": true,
+      "displayLanguageSelector": true,
+      "multiLanguageInstaller": true,
+      "installerLanguages": [
+        "it_IT",
+        "en_US",
+        "es_ES",
+        "fr_FR",
+        "de_DE",
+        "pt_PT",
+        "pt_BR",
+        "ru_RU",
+        "zh_CN",
+        "zh_TW",
+        "ja_JP",
+        "ko_KR",
+        "ar_SA",
+        "nl_NL",
+        "pl_PL",
+        "tr_TR",
+        "uk_UA",
+        "cs_CZ",
+        "el_GR",
+        "hu_HU",
+        "ro_RO",
+        "sv_SE",
+        "fi_FI",
+        "da_DK"
+      ],
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenFCAD Electrical",
+      "uninstallDisplayName": "OpenFCAD Electrical — CAD Elettrotecnico",
+      "license": "LICENSE",
+      "include": "build/installer.nsh",
+      "runAfterFinish": true
+    }
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.174.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.174.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  }
+}
